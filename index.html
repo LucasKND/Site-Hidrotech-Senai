@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaSenai</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">InstaSenai</div>
+      <div class="top-actions">
+        <button class="icon-btn">❤️</button>
+        <button class="icon-btn">📩</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="profile-section">
+        <div class="profile-container">
+          <div class="profile-avatar-wrapper">
+            <div class="profile-avatar-large" id="profileAvatarLarge">M</div>
+            <button class="edit-avatar-btn" id="uploadAvatarBtn" title="Clique para alterar a foto de perfil">📷</button>
+            <input type="file" id="avatarInput" accept="image/*" style="display:none;">
+          </div>
+          <div class="profile-info-section">
+            <div class="profile-top">
+              <h1 id="profileNameLarge" class="username">Meu Perfil</h1>
+              <button id="editProfileBtn" class="button-action">Editar perfil</button>
+              <button id="openAvatarBtn" class="button-action" title="Ver foto de perfil">👁️</button>
+            </div>
+            <div class="profile-stats">
+              <div class="stat">
+                <span class="stat-number" id="postsCount">0</span>
+                <span class="stat-label">publicações</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">126234234243</span>
+                <span class="stat-label">seguidores</span>
+              </div>
+              <div class="stat">
+                <span class="stat-number">199</span>
+                <span class="stat-label">seguindo</span>
+              </div>
+            </div>
+            <div class="profile-bio" id="profileBio">Bem-vindo ao InstaSenai</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="profile-action-buttons">
+        <button class="button-primary" id="newPostBtn">Nova publicação</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="feed">⊞ Posts</button>
+        <button class="tab" data-tab="saved">⚐ Salvos</button>
+        <button class="tab" data-tab="tagged">⍞ Marcações</button>
+      </div>
+
+      <section class="feed-section">
+        <div class="feed-grid" id="feedList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal hidden" id="storyModal">
+    <div class="modal-layer" id="modalLayer"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closeStory">×</button>
+      <div class="story-detail">
+        <h3 id="storyModalTitle"></h3>
+        <p id="storyModalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="avatarModal">
+    <div class="modal-layer" id="modalLayerAvatar"></div>
+    <div class="modal-content modal-large">
+      <button class="modal-close" id="closeAvatarModal">×</button>
+      <div class="avatar-view">
+        <img id="avatarModalImage" src="" alt="Foto de perfil" />
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="postModal">
+    <div class="modal-layer" id="modalLayer2"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closePost">×</button>
+      <div class="new-post-form">
+        <h3>Nova publicação</h3>
+        <label>Texto da publicação</label>
+        <textarea id="postText" rows="4" placeholder="Digite algo legal..."></textarea>
+        <label>Imagem</label>
+        <input id="postImageInput" type="file" accept="image/*" />
+        <div id="previewImage"></div>
+        <button class="button-primary" id="publishPostBtn">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="editModal">
+    <div class="modal-layer" id="modalLayer3"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="closeEdit">×</button>
+      <div class="edit-form">
+        <h3>Editar perfil</h3>
+        <label>Nome</label>
+        <input id="editProfileName" type="text" placeholder="Digite seu nome" />
+        <label>Bio</label>
+        <textarea id="editProfileBio" rows="3" placeholder="Conte um pouco sobre você..."></textarea>
+        <label>Foto de perfil</label>
+        <input id="editAvatarInput" type="file" accept="image/*" />
+        <button class="button-primary" id="saveProfileBtn">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="postDetailModal">
+    <div class="modal-layer" id="modalLayerPostDetail"></div>
+    <div class="modal-content modal-post-detail">
+      <button class="modal-close" id="closePostDetail">×</button>
+      <div class="post-detail-container">
+        <div class="post-detail-image">
+          <img id="postDetailImage" src="" alt="Post image" />
+        </div>
+        <div class="post-detail-sidebar">
+          <div class="post-detail-header">
+            <div class="post-detail-user">
+              <div class="post-detail-avatar" id="postDetailAvatar">M</div>
+              <div>
+                <strong id="postDetailUsername">Usuário</strong>
+                <small id="postDetailTime">Agora</small>
+              </div>
+            </div>
+            <button class="post-detail-delete" id="deletePostBtn" title="Excluir post">🗑️</button>
+          </div>
+          <p id="postDetailText" class="post-detail-text"></p>
+          <div class="post-detail-stats">
+            <span id="postDetailLikeCount">0</span> curtidas
+          </div>
+          <div class="post-detail-comments">
+            <div class="comments-list" id="commentsList"></div>
+          </div>
+          <div class="post-detail-actions">
+            <button class="action-btn" id="postDetailLikeBtn">🤍 Curtir</button>
+          </div>
+          <div class="post-detail-comment-input">
+            <input type="text" id="commentInput" placeholder="Adicionar um comentário..." />
+            <button id="commentBtn">Publicar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
